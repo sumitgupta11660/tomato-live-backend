@@ -1,0 +1,9 @@
+.git
+.venv
+.env
+work
+outputs
+__pycache__
+**/__pycache__
+*.sqlite3
+*.log
