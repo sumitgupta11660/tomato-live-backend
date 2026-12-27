@@ -1,0 +1,29 @@
+# Free, isolated assignment demonstration. Do not use evaluation mode for real data.
+databases:
+  - name: tomato-live-db
+    plan: free
+    databaseName: tomato
+    user: tomato
+services:
+  - type: web
+    name: tomato-live-backend
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python manage.py migrate --noinput && python render_start.py
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: tomato-live-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PAYMENT_SECRET
+        value: whsec_aiopen_r2_test
+      - key: EVAL_ENABLED
+        value: "true"
+      - key: ENVIRONMENT
+        value: production
+      - key: PYTHON_VERSION
+        value: 3.13.5
