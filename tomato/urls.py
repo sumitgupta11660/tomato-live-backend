@@ -1,7 +1,9 @@
 from django.urls import path
+from django.views.generic import RedirectView
 from dispatch import views, docs
 
 urlpatterns = [
+    path("", RedirectView.as_view(url="/docs", permanent=False)),
     path("docs", docs.docs),
     path("openapi.json", docs.schema),
     path("health", views.health),
